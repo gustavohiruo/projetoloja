@@ -1,8 +1,32 @@
-import React from 'react'
 
-const Categorias = () => {
+const Categorias = ({categorias,filtroItems}) => {
+
+const produtos = (categoria)=>{
+    switch(categoria.tolowerCase()){
+        case "gamer":
+            return;
+        case "aventura":
+            return;
+        case "acao":
+            return;
+        default:
+            return null;
+    }
+
+}
+
   return (
-    <div>Categorias</div>
+    <nav>
+        {categorias.map((categoria,index)=>(
+            <button
+                key= {index}
+                onClick={()=>filtroItems(categoria)}
+            >
+                {produtos(categoria)}
+                {categoria}
+            </button>
+        ))}
+    </nav>
   )
 }
 
